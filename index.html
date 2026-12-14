@@ -69,8 +69,31 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
 
+  <!-- Minimal Full-Screen Landing Page -->
+  <section id="welcome-cover" class="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center transition-all duration-500">
+    <div class="max-w-lg space-y-6">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center text-3xl shadow-2xl shadow-amber-500/25">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+      <div class="space-y-2.5">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          DineFlow Bistro &amp; Kitchen
+        </h1>
+        <p class="text-sm sm:text-base text-slate-400 font-medium">
+          Restaurant Billing &amp; Table Management System
+        </p>
+      </div>
+      <div class="pt-2">
+        <button id="enter-system-btn" onclick="app.enterSystem()" class="px-8 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-all inline-flex items-center gap-2.5 cursor-pointer">
+          <span>Enter System</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- App Container -->
-  <div class="min-h-screen flex flex-col lg:flex-row">
+  <div id="pos-app-shell" class="min-h-screen flex flex-col lg:flex-row">
 
     <!-- Mobile Header -->
     <header class="lg:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
@@ -149,8 +172,8 @@
         </nav>
       </div>
 
-      <!-- Footer / Currency & Reset -->
-      <div class="p-4 border-t border-slate-800 space-y-3">
+      <!-- Footer / Currency, Cover & Reset -->
+      <div class="p-4 border-t border-slate-800 space-y-2.5">
         <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-800/70 px-3 py-2 rounded-xl">
           <span>Currency</span>
           <select id="currency-select" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
@@ -160,6 +183,11 @@
             <option value="£" class="bg-slate-900">GBP (£)</option>
           </select>
         </div>
+
+        <button onclick="app.showWelcomeCover()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center justify-center gap-2">
+          <i class="fa-solid fa-house"></i>
+          <span>Welcome Screen</span>
+        </button>
 
         <button id="reset-demo-btn" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-800 text-xs font-medium transition-colors flex items-center justify-center gap-2">
           <i class="fa-solid fa-rotate"></i>
@@ -805,7 +833,7 @@
       <!-- Printable Receipt Body -->
       <div id="printable-receipt" class="p-6 bg-white text-slate-800 font-mono text-xs space-y-4">
         <div class="text-center border-b border-dashed border-slate-300 pb-3 space-y-1">
-          <h4 class="font-sans font-extrabold text-lg text-slate-900 tracking-tight">DINEFLOW BISTRO & KITCHEN</h4>
+          <h4 class="font-sans font-extrabold text-lg text-slate-900 tracking-tight">DINEFLOW BISTRO &amp; KITCHEN</h4>
           <p class="text-[11px] text-slate-500">42 Connaught Place, New Delhi - 110001</p>
           <p class="text-[11px] text-slate-500">GSTIN: 07AAACD1234F1Z5 | Ph: +91 11 4050 8899</p>
         </div>
@@ -1198,6 +1226,24 @@
         this.startClock();
         this.syncDefaultDraftOrder();
         this.renderAll();
+      }
+
+      enterSystem() {
+        const cover = document.getElementById('welcome-cover');
+        if (!cover) return;
+        cover.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          cover.classList.add('hidden');
+        }, 450);
+      }
+
+      showWelcomeCover() {
+        const cover = document.getElementById('welcome-cover');
+        if (!cover) return;
+        cover.classList.remove('hidden', 'pointer-events-none');
+        requestAnimationFrame(() => {
+          cover.classList.remove('opacity-0');
+        });
       }
 
       formatMoney(amount) {
